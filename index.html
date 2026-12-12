@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matheus Prioli · Desenvolvedor Full Stack</title>
+<meta name="description" content="Portfólio de Matheus Prioli, desenvolvedor full stack e estudante de Engenharia de Software na FIAP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060606; --card:#0b0b0b; --line:#1d1d1d; --txt:#f2f2f2; --mut:#7b7b7b; --dim:#4d4d4d; --acc:#c6ff00;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:80px 80px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(6,6,6,.35),var(--bg) 78%);pointer-events:none;z-index:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:7px;box-shadow:0 0 8px var(--acc);vertical-align:middle;animation:p 2s infinite}
+@keyframes p{50%{opacity:.35}}
+
+/* Topo */
+header.top{position:sticky;top:0;z-index:20;background:rgba(6,6,6,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+.brand{font-family:var(--mono);font-weight:500;font-size:.95rem;letter-spacing:.04em}
+.status{color:var(--mut)}
+nav{justify-self:end;display:flex;gap:28px}
+nav a{color:var(--mut);transition:color .2s}
+nav a:hover,nav a.on{color:var(--txt)}
+
+/* Hero */
+.hero{min-height:calc(100vh - 72px);display:flex;align-items:center;padding:80px 0 100px}
+.hero .wrap{width:100%;position:relative}
+.label{display:flex;align-items:center;gap:14px;color:var(--mut);margin-bottom:26px}
+.label::before{content:"";width:32px;height:1px;background:var(--dim)}
+.label b{color:var(--acc);font-weight:400}
+h1,h2{font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.88}
+h1{font-size:clamp(3.6rem,12vw,8.6rem)}
+h1 span,h2 span{color:#6f6f6f;display:block}
+.lead{max-width:560px;color:var(--mut);font-size:1.12rem;margin:34px 0 28px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);padding:6px 11px;background:rgba(11,11,11,.7)}
+.cta{display:flex;align-items:center;gap:22px;margin-top:40px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--txt);color:#000;padding:16px 22px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:background .2s}
+.btn:hover{background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.meta{position:absolute;right:28px;bottom:0;text-align:right;display:grid;gap:14px}
+.meta small{display:block;color:var(--dim)}
+.meta strong{font-weight:500;color:var(--txt)}
+
+/* Seções */
+section{padding:110px 0;border-top:1px solid var(--line);position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+h2{font-size:clamp(2.6rem,7vw,5.2rem)}
+.sec-head p{max-width:380px;text-align:right;color:var(--mut);font-size:.98rem}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:rgba(11,11,11,.85)}
+.cell{padding:34px 34px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;min-height:420px;position:relative;transition:background .25s}
+.cell:nth-child(2n){border-right:0}
+.cell.full{grid-column:1/-1;border-right:0;min-height:460px}
+.grid>.cell:last-child{border-bottom:0}
+.cell:hover{background:#0f0f0f}
+.cell:hover h3{color:var(--acc)}
+.row{display:flex;justify-content:space-between;color:var(--dim)}
+.kind{color:var(--acc);margin-top:auto;padding-top:48px}
+.cell h3{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.95;margin:10px 0 16px;transition:color .2s;word-break:break-word}
+.cell p{color:var(--mut);max-width:620px;font-size:.98rem}
+.cell .tags{margin:22px 0 0}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim)}
+.foot .go{color:var(--txt);display:flex;gap:18px;flex-wrap:wrap}
+.foot .go a:hover{color:var(--acc)}
+.note{padding:40px;color:var(--mut);grid-column:1/-1}
+.note a{color:var(--acc);border-bottom:1px solid var(--acc)}
+
+/* Contato */
+.contact h2{font-size:clamp(2.8rem,9vw,7rem)}
+.mail{display:inline-block;margin-top:44px;font-size:clamp(1.2rem,3.2vw,2.2rem);font-weight:700;letter-spacing:-.02em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.mail:hover{color:var(--acc)}
+.links{display:flex;gap:28px;margin-top:36px;color:var(--mut);flex-wrap:wrap}
+.links a:hover{color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.skills .cell{min-height:380px}
+.skills .cell:nth-last-child(-n+2){border-bottom:0}
+
+/* Caixa de código */
+.term{position:absolute;right:28px;top:20px;width:340px;background:rgba(11,11,11,.9);border:1px solid var(--line);font-family:var(--mono);font-size:.7rem}
+.term-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;font-size:.62rem}
+.term-bar i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.term-bar i:first-child{background:var(--acc);box-shadow:0 0 6px var(--acc)}
+.term-bar span{margin-left:auto}
+.term-body{height:210px;overflow:hidden;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+.term-body div{white-space:pre;overflow:hidden;text-overflow:clip;color:#a9a9a9;line-height:1.75;animation:in .35s ease-out}
+.term-body .k{color:var(--acc)}
+.term-body .c{color:#555}
+.term-body .s{color:#d8d8d8}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (max-width:1100px){.term{position:static;width:100%;max-width:420px;margin-top:40px}}
+@media (prefers-reduced-motion:reduce){.term-body div,.dot{animation:none}}
+@media (max-width:860px){
+  .top .wrap{grid-template-columns:1fr auto}
+  .status{display:none}
+  nav{gap:16px}
+  .grid{grid-template-columns:1fr}
+  .cell{border-right:0;min-height:0}
+  .cell.full{min-height:0}
+  .skills .cell{min-height:0}
+  .skills .cell:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .meta{position:static;text-align:left;margin-top:44px;grid-template-columns:1fr 1fr}
+  .sec-head p{text-align:left}
+  section{padding:76px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">MP.DEV</a>
+    <div class="mono status"><span class="dot"></span>Disponível</div>
+    <nav class="mono">
+      <a href="#projetos">Projetos</a>
+      <a href="#lab">Lab</a>
+      <a href="#contato">Contato</a>
+      <a href="https://github.com/MatheusHenriquePrioli" target="_blank" rel="noopener" data-gh-profile style="color:var(--txt)">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== INÍCIO ===== -->
+<div class="hero" id="inicio">
+  <div class="wrap">
+    <div class="label mono">Sistema <b>/</b> 001</div>
+    <h1>Matheus<span>Prioli</span></h1>
+    <p class="lead">Desenvolvedor full stack e estudante de Engenharia de Software na FIAP. Construo sistemas web que organizam operações reais, da coleta de dados ao painel de gestão.</p>
+    <div class="tags"><span>Full Stack</span><span>React</span><span>JavaScript</span><span>PostgreSQL</span><span>Supabase</span><span>Cloud</span></div>
+    <div class="cta">
+      <a class="btn" href="#projetos">Explorar projetos →</a>
+      <span class="mono" style="color:var(--mut)"><span class="dot"></span>Sistema online</span>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span>build.log</span></div>
+      <div class="term-body" id="term"></div>
+    </div>
+    <div class="meta mono">
+      <div><small>Formação</small><strong>FIAP / Eng. de Software</strong></div>
+      <div><small>Foco</small><strong>Full Stack</strong></div>
+      <div><small>Status</small><strong style="color:var(--acc)">Ativo</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROJETOS ===== -->
+<section id="projetos">
+  <div class="wrap">
+    <div class="label mono">Projetos <b>/</b> 002</div>
+    <div class="sec-head">
+      <h2>Trabalho<span>selecionado</span></h2>
+      <p>Sistemas completos, com problema real, banco de dados e interface pensada para quem usa.</p>
+    </div>
+    <div class="grid">
+
+      <article class="cell full">
+        <div class="row mono"><span>001</span><span>Em evolução</span></div>
+        <div class="kind mono">Hotelaria / Web / Dados</div>
+        <h3>Opinário · Class Hotel</h3>
+        <p>Pesquisa de satisfação para a rede Class Hotel. O hóspede responde em um tablet, uma pergunta por tela, e cada gerente acompanha apenas os dados do próprio hotel em um painel protegido por PIN, com gráficos diários e mensais.</p>
+        <div class="tags"><span>React</span><span>Vite</span><span>React Router</span><span>Recharts</span><span>Supabase</span><span>PostgreSQL</span><span>Netlify</span></div>
+        <div class="foot mono">
+          <div>Multi-unidade<br>Reinício automático / PIN por hotel</div>
+          <div class="go"><a href="https://github.com/MatheusHenriquePrioli/projeto-class-hotel" target="_blank" rel="noopener" data-repo="class-hotel">Código ↗</a></div>
+        </div>
+      </article>
+
+      <article class="cell full">
+        <div class="row mono"><span>002</span><span>Concluído</span></div>
+        <div class="kind mono">Agrotech / Web / POO</div>
+        <h3>AgroTech · Micro-Fazendas</h3>
+        <p>Sistema orquestrador de hortas verticais para condomínios, escolas e projetos sociais. Gerencia culturas, plantios e colheitas, e monta rotinas de manejo (rega, adubação, inspeção) para quem não tem experiência em cultivo.</p>
+        <div class="tags"><span>React</span><span>Vite</span><span>React Router</span><span>JavaScript POO</span><span>UML</span><span>CSS</span></div>
+        <div class="foot mono">
+          <div>Modelagem UML<br>Cultura / Plantio / Tarefa / Colheita</div>
+          <div class="go">
+            <a href="https://www.youtube.com/watch?v=DsxkLdnpaEc" target="_blank" rel="noopener">Pitch ↗</a>
+            <a href="https://github.com/MatheusHenriquePrioli/agrotech.projeto" target="_blank" rel="noopener">Código ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== LAB (skills) ===== -->
+<section id="lab">
+  <div class="wrap">
+    <div class="label mono">Lab <b>/</b> 003</div>
+    <div class="sec-head">
+      <h2>Minha<span>stack</span></h2>
+      <p>Tecnologias que uso para construir sistemas completos, do front-end ao deploy.</p>
+    </div>
+    <div class="grid skills">
+      <article class="cell">
+        <div class="row mono"><span>Lab / 01</span><span>Ativo</span></div>
+        <div class="kind mono">Front-end</div>
+        <h3>React</h3>
+        <p>Interfaces dinâmicas e organizadas em componentes, com rotas, estado e gráficos para painéis de gestão.</p>
+        <div class="tags"><span>React</span><span>Hooks</span><span>React Router</span><span>Recharts</span><span>Vite</span><span>JavaScript</span></div>
+        <div class="foot mono"><span>Painéis, rotas e gráficos</span><span class="dot" style="margin:0"></span></div>
+      </article>
+      <article class="cell">
+        <div class="row mono"><span>Lab / 02</span><span>Ativo</span></div>
+        <div class="kind mono">Interface / Layout</div>
+        <h3>Bootstrap</h3>
+        <p>Layouts responsivos que funcionam bem no celular, no tablet e no computador, com visual consistente.</p>
+        <div class="tags"><span>Bootstrap</span><span>HTML</span><span>CSS</span><span>Flexbox</span><span>Grid</span><span>Responsivo</span></div>
+        <div class="foot mono"><span>Layouts responsivos em grade</span><span class="dot" style="margin:0"></span></div>
+      </article>
+      <article class="cell">
+        <div class="row mono"><span>Lab / 03</span><span>Aprendendo</span></div>
+        <div class="kind mono">Infraestrutura</div>
+        <h3>Cloud</h3>
+        <p>Publicação de aplicações e bancos de dados na nuvem, com deploy contínuo e acesso controlado.</p>
+        <div class="tags"><span>Supabase</span><span>Netlify</span><span>GitHub Pages</span><span>Variáveis de ambiente</span></div>
+        <div class="foot mono"><span>Banco e sites publicados online</span><span class="dot" style="margin:0"></span></div>
+      </article>
+      <article class="cell">
+        <div class="row mono"><span>Lab / 04</span><span>Em prática</span></div>
+        <div class="kind mono">Back-end / Dados</div>
+        <h3>Dados &amp; SQL</h3>
+        <p>Modelagem de tabelas, consultas e regras de segurança no banco, para que cada usuário veja só o que pode.</p>
+        <div class="tags"><span>SQL</span><span>PostgreSQL</span><span>RLS</span><span>Funções</span><span>Tabelas</span></div>
+        <div class="foot mono"><span>Acesso por PIN validado no banco</span><span class="dot" style="margin:0"></span></div>
+      </article>
+      <article class="cell">
+        <div class="row mono"><span>Lab / 05</span><span>Ativo</span></div>
+        <div class="kind mono">Ferramentas</div>
+        <h3>Git &amp; GitHub</h3>
+        <p>Versionamento, publicação de projetos e fluxo de trabalho organizado, do código ao site no ar.</p>
+        <div class="tags"><span>Git</span><span>GitHub</span><span>npm</span><span>Versionamento</span></div>
+        <div class="foot mono"><span>Código versionado e publicado</span><span class="dot" style="margin:0"></span></div>
+      </article>
+      <article class="cell">
+        <div class="row mono"><span>Lab / 06</span><span>Em prática</span></div>
+        <div class="kind mono">Engenharia de software</div>
+        <h3>Modelagem</h3>
+        <p>Orientação a objetos e diagramas UML para transformar um problema em um sistema bem estruturado.</p>
+        <div class="tags"><span>POO</span><span>UML</span><span>Classes</span><span>Boas práticas</span></div>
+        <div class="foot mono"><span>Classes do AgroTech em UML</span><span class="dot" style="margin:0"></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GITHUB (automático) ===== -->
+<section id="github">
+  <div class="wrap">
+    <div class="label mono">GitHub <b>/</b> 004</div>
+    <div class="sec-head">
+      <h2>Direto do<span>GitHub</span></h2>
+      <p>Esta lista é carregada sozinha da minha conta. Todo repositório novo aparece aqui.</p>
+    </div>
+    <div class="grid" id="repos"><div class="note mono">Carregando repositórios…</div></div>
+    <div style="margin-top:26px"><a class="btn ghost" href="https://github.com/MatheusHenriquePrioli?tab=repositories" target="_blank" rel="noopener" data-gh-profile-repos>Ver todos no GitHub ↗</a></div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="label mono">Contato <b>/</b> 005</div>
+    <h2>Vamos<span>conversar?</span></h2>
+    <a class="mail" href="mailto:contato.mhp09@gmail.com">contato.mhp09@gmail.com</a>
+    <div class="links mono">
+      <a href="https://www.linkedin.com/in/matheus-prioli-613976360" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/MatheusHenriquePrioli" target="_blank" rel="noopener" data-gh-profile>GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer class="mono">
+  <div class="wrap"><span>© <span id="ano"></span> Matheus Prioli</span><span>Construído com HTML, CSS e JavaScript</span></div>
+</footer>
+
+<script>
+document.getElementById("ano").textContent=new Date().getFullYear();
+
+/* ===== CAIXA DE CÓDIGO ANIMADA ===== */
+(function(){
+  var box=document.getElementById("term");
+  var L=[
+    ["c","// inicializando sistema..."],["k","const"," app = createApp();"],
+    ["k","import"," React from 'react';"],["k","function"," Opinario({ hotel }) {"],
+    ["s","  const [nota, setNota] = useState(0);"],["s","  useEffect(() => carregar(hotel), []);"],
+    ["k","  return"," <Pesquisa hotel={hotel} />;"],["s","}"],
+    ["c","-- supabase: row level security"],["k","select"," * from respostas"],
+    ["k","  where"," hotel_id = $1;"],["k","create table"," plantios ("],
+    ["s","  id uuid primary key,"],["s","  cultura text not null"],["s",");"],
+    ["k","class"," Plantio extends Tarefa {"],["s","  colher() { return this.dias >= 30; }"],
+    ["k","async function"," buscar(user) {"],["s","  const r = await fetch(url);"],
+    ["k","  return"," r.json();"],["c","// deploy: ok"],
+    ["k","git"," commit -m \"feat: painel\""],["k","git"," push origin main"],
+    ["k","npm"," run build"],["s","✓ 128 modules transformed"],["c","// pronto para produção"],
+    ["k","export default"," App;"],["s","[200] GET /api/hoteis"]
+  ];
+  var i=0;
+  function linha(){
+    var d=document.createElement("div"),it=L[Math.floor(Math.random()*L.length)];
+    d.className=it[0]==="k"?"":it[0];
+    if(it[0]==="k"){
+      var k=document.createElement("span");k.className="k";k.textContent=it[1];
+      d.appendChild(k);d.appendChild(document.createTextNode(it[2]));
+    } else d.textContent=it[1];
+    box.appendChild(d);
+    while(box.children.length>9)box.removeChild(box.firstChild);
+  }
+  for(i=0;i<7;i++)linha();
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(linha,900);
+})();
+
+/* ===== INTEGRAÇÃO COM O GITHUB =====
+   Troque o usuário abaixo se a sua conta for outra. */
+var GITHUB_USER="MatheusHenriquePrioli";
+
+(function(){
+  var perfil="https://github.com/"+GITHUB_USER;
+  document.querySelectorAll("[data-gh-profile]").forEach(function(a){a.href=perfil;});
+  document.querySelectorAll("[data-gh-profile-repos]").forEach(function(a){a.href=perfil+"?tab=repositories";});
+  var grid=document.getElementById("repos");
+
+  function aviso(){
+    grid.textContent="";
+    var d=document.createElement("div");d.className="note";
+    d.appendChild(document.createTextNode("Não foi possível carregar a lista agora. Veja os projetos direto no "));
+    var a=document.createElement("a");a.href=perfil;a.target="_blank";a.rel="noopener";a.textContent="GitHub";
+    d.appendChild(a);d.appendChild(document.createTextNode("."));
+    grid.appendChild(d);
+  }
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+
+  fetch("https://api.github.com/users/"+GITHUB_USER+"/repos?per_page=100&sort=pushed")
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(all){
+      var lista=all.filter(function(x){return !x.fork&&x.name.toLowerCase()!==(GITHUB_USER+".github.io").toLowerCase();});
+      if(!lista.length)throw new Error("vazio");
+
+      document.querySelectorAll("[data-repo]").forEach(function(a){
+        var k=a.getAttribute("data-repo").toLowerCase();
+        var m=lista.find(function(x){return x.name.toLowerCase().indexOf(k)!==-1;});
+        if(m)a.href=m.html_url;
+      });
+
+      lista.sort(function(a,b){return (b.stargazers_count-a.stargazers_count)||(new Date(b.pushed_at)-new Date(a.pushed_at));});
+      var top=lista.slice(0,6);
+      grid.textContent="";
+      top.forEach(function(x,i){
+        var c=el("a","cell");c.href=x.html_url;c.target="_blank";c.rel="noopener";
+        c.style.minHeight="300px";
+        var r=el("div","row mono");
+        r.appendChild(el("span",0,"Repo / "+String(i+1).padStart(2,"0")));
+        r.appendChild(el("span",0,"Atualizado "+new Date(x.pushed_at).toLocaleDateString("pt-BR",{month:"short",year:"numeric"})));
+        var k=el("div","kind mono",x.language||"Repositório");
+        k.style.paddingTop="36px";
+        var h=el("h3",0,x.name);h.style.fontSize="clamp(1.5rem,3vw,2.2rem)";
+        var p=el("p",0,x.description||"Repositório sem descrição.");
+        var f=el("div","foot mono");
+        f.appendChild(el("span",0,"★ "+x.stargazers_count));
+        f.appendChild(el("span",0,"Abrir ↗"));
+        [r,k,h,p,f].forEach(function(n){c.appendChild(n);});
+        grid.appendChild(c);
+      });
+    })
+    .catch(aviso);
+})();
+</script>
+</body>
+</html>

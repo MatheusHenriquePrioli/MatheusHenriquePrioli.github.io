@@ -93,6 +93,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .skills .cell{min-height:380px}
 .skills .cell:nth-last-child(-n+2){border-bottom:0}
 
+.lang{display:flex;border:1px solid var(--line);margin-left:4px}
+.lang button{background:none;border:0;color:var(--mut);font:inherit;letter-spacing:inherit;text-transform:inherit;padding:6px 11px;cursor:pointer;transition:all .2s}
+.lang button:hover{color:var(--txt)}
+.lang button.on{background:var(--acc);color:#000}
+nav{align-items:center}
+@media (max-width:600px){.nav-l,.lang .g{display:none}}
+
 /* Caixa de código */
 .term{position:absolute;right:28px;top:20px;width:340px;background:rgba(11,11,11,.9);border:1px solid var(--line);font-family:var(--mono);font-size:.7rem}
 .term-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;font-size:.62rem}
@@ -129,10 +136,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <a class="brand" href="#inicio">MP.DEV</a>
     <div class="mono status"><span class="dot"></span>Disponível</div>
     <nav class="mono">
-      <a href="#projetos">Projetos</a>
-      <a href="#lab">Lab</a>
-      <a href="#contato">Contato</a>
+      <a class="nav-l" href="#projetos">Projetos</a>
+      <a class="nav-l" href="#lab">Lab</a>
+      <a class="nav-l" href="#contato">Contato</a>
       <a href="https://github.com/MatheusHenriquePrioli" target="_blank" rel="noopener" data-gh-profile style="color:var(--txt)">GitHub ↗</a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-l="pt" class="on" aria-pressed="true" title="Versão em português">PT</button>
+        <button type="button" data-l="en" aria-pressed="false" title="Global version (English)">EN<span class="g"> · Global</span></button>
+      </div>
     </nav>
   </div>
 </header>
@@ -194,6 +205,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
             <a href="https://www.youtube.com/watch?v=DsxkLdnpaEc" target="_blank" rel="noopener">Pitch ↗</a>
             <a href="https://github.com/MatheusHenriquePrioli/agrotech.projeto" target="_blank" rel="noopener">Código ↗</a>
           </div>
+        </div>
+      </article>
+
+      <article class="cell full">
+        <div class="row mono"><span>003</span><span>Online</span></div>
+        <div class="kind mono">Operações / Dados / Dashboard</div>
+        <h3>OTIS CaseTwin</h3>
+        <p>Painel de operações para chamados de elevadores. Mostra indicadores do histórico, lista os chamados mais urgentes e, para cada um, compara com casos gêmeos já encerrados para recomendar o técnico e apontar a causa mais provável.</p>
+        <div class="tags"><span>Dashboard</span><span>Análise de dados</span><span>JavaScript</span><span>Netlify</span></div>
+        <div class="foot mono">
+          <div>Base de dados sintética<br>Casos gêmeos / Recomendação de técnico</div>
+          <div class="go"><a href="https://otis-casetwin.netlify.app/" target="_blank" rel="noopener">Ver online ↗</a></div>
         </div>
       </article>
 
@@ -295,6 +318,41 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <script>
 document.getElementById("ano").textContent=new Date().getFullYear();
 
+/* ===== IDIOMA (PT / EN) ===== */
+var LANG="pt";
+var EN={"Matheus Prioli · Desenvolvedor Full Stack": "Matheus Prioli · Full Stack Developer", "Disponível": "Available", "Projetos": "Projects", "Contato": "Contact", "Sistema": "System", "Desenvolvedor full stack e estudante de Engenharia de Software na FIAP. Construo sistemas web que organizam operações reais, da coleta de dados ao painel de gestão.": "Full stack developer and Software Engineering student at FIAP. I build web systems that organize real operations, from data collection to management dashboards.", "Explorar projetos →": "Explore projects →", "Sistema online": "System online", "Formação": "Education", "FIAP / Eng. de Software": "FIAP / Software Eng.", "Foco": "Focus", "Ativo": "Active", "Trabalho": "Selected", "selecionado": "work", "Sistemas completos, com problema real, banco de dados e interface pensada para quem usa.": "Complete systems with real problems, databases and interfaces designed for the people who use them.", "Em evolução": "In progress", "Hotelaria / Web / Dados": "Hospitality / Web / Data", "Pesquisa de satisfação para a rede Class Hotel. O hóspede responde em um tablet, uma pergunta por tela, e cada gerente acompanha apenas os dados do próprio hotel em um painel protegido por PIN, com gráficos diários e mensais.": "Customer satisfaction survey for the Class Hotel chain. Guests answer on a tablet, one question per screen, and each manager sees only their own hotel's data in a PIN-protected dashboard with daily and monthly charts.", "Multi-unidade": "Multi-unit", "Reinício automático / PIN por hotel": "Auto-reset / PIN per hotel", "Código ↗": "Code ↗", "Concluído": "Completed", "Agrotech / Web / POO": "Agrotech / Web / OOP", "Sistema orquestrador de hortas verticais para condomínios, escolas e projetos sociais. Gerencia culturas, plantios e colheitas, e monta rotinas de manejo (rega, adubação, inspeção) para quem não tem experiência em cultivo.": "Orchestration system for vertical gardens in condominiums, schools and social projects. It manages crops, plantings and harvests, and builds care routines (watering, fertilizing, inspection) for people with no farming experience.", "JavaScript POO": "JavaScript OOP", "Modelagem UML": "UML modeling", "Cultura / Plantio / Tarefa / Colheita": "Crop / Planting / Task / Harvest", "Operações / Dados / Dashboard": "Operations / Data / Dashboard", "Painel de operações para chamados de elevadores. Mostra indicadores do histórico, lista os chamados mais urgentes e, para cada um, compara com casos gêmeos já encerrados para recomendar o técnico e apontar a causa mais provável.": "Operations dashboard for elevator service calls. It shows historical indicators, lists the most urgent calls and, for each one, compares it with closed twin cases to recommend a technician and point to the most likely cause.", "Análise de dados": "Data analysis", "Base de dados sintética": "Synthetic dataset", "Casos gêmeos / Recomendação de técnico": "Twin cases / Technician recommendation", "Ver online ↗": "View live ↗", "Minha": "My", "Tecnologias que uso para construir sistemas completos, do front-end ao deploy.": "Technologies I use to build complete systems, from front-end to deployment.", "Interfaces dinâmicas e organizadas em componentes, com rotas, estado e gráficos para painéis de gestão.": "Dynamic, component-based interfaces with routing, state and charts for management dashboards.", "Painéis, rotas e gráficos": "Dashboards, routes and charts", "Layouts responsivos que funcionam bem no celular, no tablet e no computador, com visual consistente.": "Responsive layouts that work well on phones, tablets and desktops, with a consistent look.", "Responsivo": "Responsive", "Layouts responsivos em grade": "Responsive grid layouts", "Aprendendo": "Learning", "Infraestrutura": "Infrastructure", "Publicação de aplicações e bancos de dados na nuvem, com deploy contínuo e acesso controlado.": "Publishing applications and databases in the cloud, with continuous deployment and controlled access.", "Variáveis de ambiente": "Environment variables", "Banco e sites publicados online": "Database and sites published online", "Em prática": "In practice", "Back-end / Dados": "Back-end / Data", "Modelagem de tabelas, consultas e regras de segurança no banco, para que cada usuário veja só o que pode.": "Table modeling, queries and database security rules, so each user sees only what they are allowed to.", "Funções": "Functions", "Tabelas": "Tables", "Acesso por PIN validado no banco": "PIN access validated in the database", "Ferramentas": "Tools", "Versionamento, publicação de projetos e fluxo de trabalho organizado, do código ao site no ar.": "Version control, project publishing and an organized workflow, from code to live site.", "Versionamento": "Version control", "Código versionado e publicado": "Versioned and published code", "Engenharia de software": "Software engineering", "Modelagem": "Modeling", "Orientação a objetos e diagramas UML para transformar um problema em um sistema bem estruturado.": "Object-oriented design and UML diagrams to turn a problem into a well-structured system.", "POO": "OOP", "Boas práticas": "Best practices", "Classes do AgroTech em UML": "AgroTech classes in UML", "Direto do": "Straight from", "Esta lista é carregada sozinha da minha conta. Todo repositório novo aparece aqui.": "This list loads automatically from my account. Every new repository shows up here.", "Ver todos no GitHub ↗": "See all on GitHub ↗", "Vamos": "Let's", "conversar?": "talk?", "Construído com HTML, CSS e JavaScript": "Built with HTML, CSS and JavaScript", "// inicializando sistema...": "// starting system...", "// pronto para produção": "// ready for production", "Carregando repositórios…": "Loading repositories…", "Não foi possível carregar a lista agora. Veja os projetos direto no ": "Couldn't load the list right now. See the projects directly on ", "Atualizado ": "Updated ", "Repositório": "Repository", "Repositório sem descrição.": "Repository without description.", "Abrir ↗": "Open ↗"};
+function T(s){return LANG==="en"&&EN[s]!==undefined?EN[s]:s;}
+function translateDom(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),list=[],n;
+  while((n=w.nextNode())){
+    if(!n.nodeValue.trim()||n.parentNode.closest("script,style,#term,#repos"))continue;
+    list.push(n);
+  }
+  list.forEach(function(n){
+    if(n.__pt===undefined)n.__pt=n.nodeValue;
+    var m=n.__pt.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2].replace(/\s+/g," ");
+    n.nodeValue=(LANG==="en"&&EN[core]!==undefined)?m[1]+EN[core]+m[3]:n.__pt;
+  });
+}
+function setLang(l,save){
+  LANG=l==="en"?"en":"pt";
+  document.documentElement.lang=LANG==="en"?"en":"pt-BR";
+  document.title=T("Matheus Prioli · Desenvolvedor Full Stack");
+  var md=document.querySelector('meta[name="description"]');
+  if(md)md.setAttribute("content",LANG==="en"?"Portfolio of Matheus Prioli, full stack developer and Software Engineering student at FIAP.":"Portfólio de Matheus Prioli, desenvolvedor full stack e estudante de Engenharia de Software na FIAP.");
+  translateDom();
+  document.querySelectorAll(".lang button").forEach(function(b){
+    var on=b.getAttribute("data-l")===LANG;
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  if(window.refillTerm)window.refillTerm();
+  if(window.paintRepos)window.paintRepos();
+  if(save){try{localStorage.setItem("lang",LANG);}catch(e){}}
+}
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click",function(){setLang(b.getAttribute("data-l"),true);});
+});
+
 /* ===== CAIXA DE CÓDIGO ANIMADA ===== */
 (function(){
   var box=document.getElementById("term");
@@ -320,11 +378,12 @@ document.getElementById("ano").textContent=new Date().getFullYear();
     if(it[0]==="k"){
       var k=document.createElement("span");k.className="k";k.textContent=it[1];
       d.appendChild(k);d.appendChild(document.createTextNode(it[2]));
-    } else d.textContent=it[1];
+    } else d.textContent=T(it[1]);
     box.appendChild(d);
     while(box.children.length>9)box.removeChild(box.firstChild);
   }
-  for(i=0;i<7;i++)linha();
+  window.refillTerm=function(){box.textContent="";for(var j=0;j<7;j++)linha();};
+  window.refillTerm();
   if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(linha,900);
 })();
 
@@ -334,53 +393,59 @@ var GITHUB_USER="MatheusHenriquePrioli";
 
 (function(){
   var perfil="https://github.com/"+GITHUB_USER;
+  var grid=document.getElementById("repos"),estado="load",REPOS=[];
   document.querySelectorAll("[data-gh-profile]").forEach(function(a){a.href=perfil;});
   document.querySelectorAll("[data-gh-profile-repos]").forEach(function(a){a.href=perfil+"?tab=repositories";});
-  var grid=document.getElementById("repos");
-
-  function aviso(){
-    grid.textContent="";
-    var d=document.createElement("div");d.className="note";
-    d.appendChild(document.createTextNode("Não foi possível carregar a lista agora. Veja os projetos direto no "));
-    var a=document.createElement("a");a.href=perfil;a.target="_blank";a.rel="noopener";a.textContent="GitHub";
-    d.appendChild(a);d.appendChild(document.createTextNode("."));
-    grid.appendChild(d);
-  }
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+
+  function paint(){
+    grid.textContent="";
+    if(estado==="load"){grid.appendChild(el("div","note mono",T("Carregando repositórios…")));return;}
+    if(estado==="erro"){
+      var d=el("div","note");
+      d.appendChild(document.createTextNode(T("Não foi possível carregar a lista agora. Veja os projetos direto no ")));
+      var a=el("a",0,"GitHub");a.href=perfil;a.target="_blank";a.rel="noopener";
+      d.appendChild(a);d.appendChild(document.createTextNode("."));
+      grid.appendChild(d);return;
+    }
+    REPOS.forEach(function(x,i){
+      var c=el("a","cell");c.href=x.html_url;c.target="_blank";c.rel="noopener";c.style.minHeight="300px";
+      var r=el("div","row mono");
+      r.appendChild(el("span",0,"Repo / "+String(i+1).padStart(2,"0")));
+      r.appendChild(el("span",0,T("Atualizado ")+new Date(x.pushed_at).toLocaleDateString(LANG==="en"?"en-US":"pt-BR",{month:"short",year:"numeric"})));
+      var k=el("div","kind mono",x.language||T("Repositório"));k.style.paddingTop="36px";
+      var h=el("h3",0,x.name);h.style.fontSize="clamp(1.5rem,3vw,2.2rem)";
+      var p=el("p",0,x.description||T("Repositório sem descrição."));
+      var f=el("div","foot mono");
+      f.appendChild(el("span",0,"★ "+x.stargazers_count));
+      f.appendChild(el("span",0,T("Abrir ↗")));
+      [r,k,h,p,f].forEach(function(n){c.appendChild(n);});
+      grid.appendChild(c);
+    });
+  }
+  window.paintRepos=paint;
 
   fetch("https://api.github.com/users/"+GITHUB_USER+"/repos?per_page=100&sort=pushed")
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(all){
       var lista=all.filter(function(x){return !x.fork&&x.name.toLowerCase()!==(GITHUB_USER+".github.io").toLowerCase();});
       if(!lista.length)throw new Error("vazio");
-
       document.querySelectorAll("[data-repo]").forEach(function(a){
         var k=a.getAttribute("data-repo").toLowerCase();
         var m=lista.find(function(x){return x.name.toLowerCase().indexOf(k)!==-1;});
         if(m)a.href=m.html_url;
       });
-
       lista.sort(function(a,b){return (b.stargazers_count-a.stargazers_count)||(new Date(b.pushed_at)-new Date(a.pushed_at));});
-      var top=lista.slice(0,6);
-      grid.textContent="";
-      top.forEach(function(x,i){
-        var c=el("a","cell");c.href=x.html_url;c.target="_blank";c.rel="noopener";
-        c.style.minHeight="300px";
-        var r=el("div","row mono");
-        r.appendChild(el("span",0,"Repo / "+String(i+1).padStart(2,"0")));
-        r.appendChild(el("span",0,"Atualizado "+new Date(x.pushed_at).toLocaleDateString("pt-BR",{month:"short",year:"numeric"})));
-        var k=el("div","kind mono",x.language||"Repositório");
-        k.style.paddingTop="36px";
-        var h=el("h3",0,x.name);h.style.fontSize="clamp(1.5rem,3vw,2.2rem)";
-        var p=el("p",0,x.description||"Repositório sem descrição.");
-        var f=el("div","foot mono");
-        f.appendChild(el("span",0,"★ "+x.stargazers_count));
-        f.appendChild(el("span",0,"Abrir ↗"));
-        [r,k,h,p,f].forEach(function(n){c.appendChild(n);});
-        grid.appendChild(c);
-      });
+      REPOS=lista.slice(0,6);estado="ok";paint();
     })
-    .catch(aviso);
+    .catch(function(){estado="erro";paint();});
+})();
+
+/* idioma inicial: ?lang=en na URL, escolha salva, ou português */
+(function(){
+  var q=(location.search.match(/[?&]lang=(en|pt)/)||[])[1],st=null;
+  try{st=localStorage.getItem("lang");}catch(e){}
+  setLang(q||st||"pt");
 })();
 </script>
 </body>
